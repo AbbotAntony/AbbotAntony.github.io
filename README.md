@@ -8,7 +8,7 @@ Source of <https://abbotantony.github.io>. Plain HTML and CSS, so there is nothi
 | A project page | the file in `projects/` |
 | Colours and type | the top of `style.css` |
 | Your photo | save it as `images/profile.jpg` (square, about 400 px) |
-| Your CV | save it as `documents/cv.pdf`, then uncomment the CV button in `index.html` |
+| Your resume | replace `documents/Abbot_Antony_Resume.pdf`, keeping the same name, and update the Resume section in `index.html` |
 
 ## Add a project
 

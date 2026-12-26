@@ -1,1 +1,1 @@
-Put your CV here as cv.pdf
+Abbot_Antony_Resume.pdf is the resume linked from the home page.

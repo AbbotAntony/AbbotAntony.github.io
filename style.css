@@ -67,6 +67,8 @@ p { margin: 0; max-width: 66ch; }
 /* Sections */
 .section { padding-block: 4rem 0; }
 .section > p { margin-top: .7rem; }
+.section > h3 { margin-top: 2.4rem; }
+.section > h3 + .facts { margin-top: .9rem; }
 
 /* Project list */
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 2.5rem; margin-top: 2rem; }
