@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Population density and poverty in Tanzania | Abbot Antony</title>
+<meta name="description" content="Interactive map of population density and basic needs poverty across Tanzania's 31 regions.">
+<meta name="author" content="Abbot Antony">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="site-nav wrap" aria-label="Main menu">
+  <a class="name" href="../index.html">Abbot Antony</a>
+  <a href="../index.html#projects">Projects</a>
+  <a href="../index.html#resume">Resume</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main class="wrap">
+<header class="page-head">
+  <h1>Population density and poverty in Tanzania</h1>
+  <p>An interactive map of where people live and where poverty is highest, across Tanzania's 31 regions.</p>
+  <p class="tools">Made with Python (GeoPandas) and Leaflet</p>
+  <div class="buttons"><a class="button" href="https://abbotantony.github.io/tanzania-population-and-poverty-map/#poverty">Open the full map</a> <a class="button plain" href="https://github.com/AbbotAntony/tanzania-population-and-poverty-map">Code and data on GitHub</a></div>
+</header>
+<section class="text">
+  <h2>Explore the regions</h2>
+  <p>Switch between the two maps, and point at a region or tap it to see its figures.</p>
+</section>
+<iframe src="https://abbotantony.github.io/tanzania-population-and-poverty-map/#poverty" title="Interactive map of population density and poverty in Tanzania" loading="lazy" style="display:block; width:100%; height:min(85vh, 720px); margin-top:1.2rem; border:1px solid var(--line)"></iframe>
+<section class="text">
+  <h2>Results</h2>
+  <ul>
+    <li>On the Mainland, basic needs poverty was highest in Rukwa (45.0%), Simiyu (39.2%), Lindi (38.0%) and Geita (37.5%), and lowest in Dar es Salaam (8.0%) and Kilimanjaro (10.5%).</li>
+    <li>In Zanzibar, the two Pemba regions had rates above 40%, against 14.1% in Mjini Magharibi.</li>
+    <li>Mjini Magharibi and Dar es Salaam each have more than 3,000 people per km². Lindi has 18.</li>
+    <li>Poverty is high in both crowded and sparsely settled regions: Geita has 151 people per km² and Lindi 18, with almost the same poverty rate.</li>
+  </ul>
+</section>
+<section class="text">
+  <h2>Method</h2>
+  <ol>
+    <li>Merged district boundaries into the 31 regions.</li>
+    <li>Measured the land area of each region in an equal-area projection, without the great lakes.</li>
+    <li>Joined the 2022 census population and calculated people per km².</li>
+    <li>Joined the poverty rates. Zanzibar's survey reports districts, so I calculated its regional rates from them, weighted by population.</li>
+    <li>Built the web map with Leaflet.</li>
+  </ol>
+</section>
+<section class="text">
+  <h2>Limits</h2>
+  <ul>
+    <li>Mainland and Zanzibar poverty rates come from separate surveys with different years and poverty lines, so they should not be ranked against each other.</li>
+    <li>The rates are survey estimates. Small differences between regions may not be real.</li>
+    <li>Regional averages hide differences between districts.</li>
+    <li>Area is measured from the map boundaries, so densities can differ from those that NBS publishes, mostly in small regions such as Dar es Salaam.</li>
+  </ul>
+</section>
+<section class="text">
+  <h2>Data sources</h2>
+  <ul>
+    <li>Population: National Bureau of Statistics, 2022 Population and Housing Census</li>
+    <li>Poverty, Mainland: National Bureau of Statistics, Household Budget Survey 2017–18</li>
+    <li>Poverty, Zanzibar: Office of the Chief Government Statistician, Household Budget Survey 2019/20</li>
+    <li>Boundaries: geoBoundaries, CC BY 4.0. Background map: OpenStreetMap contributors, CARTO</li>
+  </ul>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Write to me about maps, data or research in East Africa.</p>
+    <ul>
+      <li><a href="mailto:abbotantony37@gmail.com">abbotantony37@gmail.com</a></li>
+      <li><a href="https://github.com/AbbotAntony">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/abbot-antony-b8a307221">LinkedIn</a></li>
+    </ul>
+    <small>© 2026 Abbot Antony. Maps and data keep the licences named on each project page.</small>
+  </div>
+</footer>
+
+</body>
+</html>
