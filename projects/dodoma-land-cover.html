@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land cover of Dodoma Region, 2025 | Abbot Antony</title>
+<meta name="description" content="A 10 m land cover map of Dodoma Region with the area of each class.">
+<meta name="author" content="Abbot Antony">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="site-nav wrap" aria-label="Main menu">
+  <a class="name" href="../index.html">Abbot Antony</a>
+  <a href="../index.html#projects">Projects</a>
+  <a href="../index.html#research">Research code</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main class="wrap">
+<header class="page-head">
+  <h1>Land cover of Dodoma Region, 2025</h1>
+  <p>A 10 m land cover map of Dodoma Region with the area of each class.</p>
+  <p class="tools">Made with Google Earth Engine and QGIS</p>
+  <div class="buttons"><a class="button" href="https://github.com/AbbotAntony/dodoma-land-cover-2025">Code and data on GitHub</a></div>
+</header>
+<figure class="figure narrow">
+  <a href="https://github.com/AbbotAntony/dodoma-land-cover-2025/blob/main/figures/Dodoma_land_cover_2025.png"><img src="../images/dodoma-map.jpg" alt="Land cover map of Dodoma Region with class areas, charts and legend"></a>
+  <figcaption>Select the map to open the 450 dpi version.</figcaption>
+</figure>
+<section class="text">
+  <h2>Results</h2>
+  <table class="data">
+    <tr><th>Class</th><th>Area (km²)</th><th>Share</th></tr>
+    <tr><td>Rangeland</td><td>32,756.03</td><td>78.09%</td></tr>
+    <tr><td>Trees</td><td>5,514.26</td><td>13.15%</td></tr>
+    <tr><td>Crops</td><td>2,086.31</td><td>4.97%</td></tr>
+    <tr><td>Built area</td><td>781.88</td><td>1.86%</td></tr>
+    <tr><td>Water</td><td>763.85</td><td>1.82%</td></tr>
+    <tr><td>Bare ground</td><td>34.62</td><td>0.08%</td></tr>
+    <tr><td>Flooded vegetation</td><td>10.23</td><td>0.02%</td></tr>
+  </table>
+</section>
+<section class="text">
+  <h2>Method</h2>
+  <ol>
+    <li>Mosaicked the 2025 land cover tiles in Google Earth Engine, clipped them to the region and exported them in UTM Zone 36S.</li>
+    <li>Made a hillshade in QGIS from the 30 m elevation model and blended it with the land cover.</li>
+    <li>Counted the 10 m pixels in each class to get its area.</li>
+    <li>Laid out the map, inset, charts and legend in QGIS.</li>
+  </ol>
+</section>
+<section class="text">
+  <h2>Limits</h2>
+  <ul>
+    <li>The producers report an average global accuracy of over 75%. Accuracy was not assessed separately for Dodoma.</li>
+    <li>Some smallholder cropland may be classified as rangeland, so the crop area may be too low.</li>
+  </ul>
+</section>
+<section class="text">
+  <h2>Data sources</h2>
+  <ul>
+    <li>Land cover: Esri and Impact Observatory, Sentinel-2 10 m Land Use/Land Cover, 2025, CC BY 4.0</li>
+    <li>Elevation: Copernicus DEM GLO-30. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved</li>
+    <li>Boundary: FAO GAUL 2015</li>
+    <li>Basemaps: Esri Light Gray Canvas; © OpenStreetMap contributors</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Write to me about maps, data or research in East Africa.</p>
+    <ul>
+      <li><a href="mailto:abbotantony37@gmail.com">abbotantony37@gmail.com</a></li>
+      <li><a href="https://github.com/AbbotAntony">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/abbot-antony-b8a307221">LinkedIn</a></li>
+    </ul>
+    <small>© 2026 Abbot Antony. Maps and data keep the licences named on each project page.</small>
+  </div>
+</footer>
+
+</body>
+</html>

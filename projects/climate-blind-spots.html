@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate extremes missing from disaster databases | Abbot Antony</title>
+<meta name="description" content="This project compares three disaster databases with satellite data across seven East African countries, to find the climate extremes they never recorded.">
+<meta name="author" content="Abbot Antony">
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="site-nav wrap" aria-label="Main menu">
+  <a class="name" href="../index.html">Abbot Antony</a>
+  <a href="../index.html#projects">Projects</a>
+  <a href="../index.html#research">Research code</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main class="wrap">
+<header class="page-head">
+  <h1>Climate extremes missing from disaster databases</h1>
+  <p>This project compares three disaster databases with satellite data across seven East African countries, to find the climate extremes they never recorded.</p>
+  <p class="tools">Made with Python, Google Earth Engine, QGIS and Leaflet</p>
+  <div class="buttons"><a class="button" href="https://github.com/AbbotAntony/eac-climate-impact-blindspots">Code and data on GitHub</a></div>
+</header>
+<section class="text">
+  <h2>Explore the districts</h2>
+  <p>Select a district to see how many extreme wet events satellites show there, and how many of them EM-DAT recorded.</p>
+  <div id="map" aria-label="Interactive map of Tanzanian districts"></div>
+  <div id="legend" class="legend"></div>
+</section>
+<section class="text">
+  <h2>Results</h2>
+  <ul>
+    <li>EM-DAT recorded 19% of extreme wet events and 16% of severe droughts across the seven countries, 2001–2024.</li>
+    <li>In Tanzania, EM-DAT never recorded an extreme wet event in 49 of the districts that had three or more. They cover 41% of the land and hold about 12.9 million people.</li>
+    <li>Events that expose more people are more likely to be recorded: the odds in EM-DAT are 3.4 times higher for every tenfold increase in people. Rainfall intensity showed no effect once rain was extreme.</li>
+    <li>In January and February 2022, rain in central Tanzania was 2.6 to 3.2 times normal and radar shows 262 km² flooded. Neither EM-DAT nor ROUGE has a record of it.</li>
+  </ul>
+</section>
+<figure class="figure narrow">
+  <a href="https://github.com/AbbotAntony/eac-climate-impact-blindspots/blob/main/figures/map_central_tanzania_flooding_2022.png"><img src="../images/flood-map.jpg" alt="Sentinel-1 flood map of Ikungi, Manyoni, Bahi and Dodoma Urban districts"></a>
+  <figcaption>Flooding in central Tanzania, January to February 2022, mapped from Sentinel-1 radar.</figcaption>
+</figure>
+<figure class="figure ">
+  <a href="https://github.com/AbbotAntony/eac-climate-impact-blindspots/blob/main/figures/map_tanzania_unrecorded_extreme_rain.png"><img src="../images/blindspots-map.jpg" alt="Printed map of the share of extreme wet events recorded in EM-DAT by district"></a>
+  <figcaption>The printed version of the district map, made in QGIS.</figcaption>
+</figure>
+<section class="text">
+  <h2>Method</h2>
+  <ol>
+    <li>Put 650 records from EM-DAT, ROUGE and Wikimpacts into one format and matched duplicates, leaving 543 distinct events.</li>
+    <li>Found extreme wet spells and droughts in 1,027 districts from monthly satellite rainfall, and checked droughts against vegetation.</li>
+    <li>Matched the satellite events to database records by place and time.</li>
+    <li>Modelled the probability that an event is recorded.</li>
+    <li>Mapped one unrecorded flood with Sentinel-1 radar.</li>
+  </ol>
+</section>
+<section class="text">
+  <h2>Limits</h2>
+  <ul>
+    <li>Monthly rainfall shows a flood hazard, not a flood. Flash floods from one or two days of rain are missed.</li>
+    <li>Records are placed on the map by matching place names, which are sometimes vague.</li>
+    <li>Radar flood maps can miss water under vegetation and in towns.</li>
+  </ul>
+</section>
+<section class="text">
+  <h2>Data sources</h2>
+  <ul>
+    <li>Disaster records: EM-DAT (CRED/UCLouvain), ROUGE, Wikimpacts v1.1.1. Only aggregated EM-DAT statistics are shown</li>
+    <li>Rainfall: CHIRPS v2.0. Vegetation: MODIS MOD13A3</li>
+    <li>Population: WorldPop, CC BY 4.0. Boundaries: geoBoundaries v6.0.0, CC BY 4.0</li>
+    <li>Flooding: Sentinel-1 (Copernicus). Permanent water: JRC Global Surface Water</li>
+  </ul>
+</section>
+<script src="../vendor/leaflet/leaflet.js"></script>
+<script src="../data/blindspots.js"></script>
+<script>
+  // Colour of a district, from the share of its events that EM-DAT recorded
+  var classes = [
+    [50, '#0c3b7d', '50% or more'], [35, '#1b62bd', '35–50%'], [20, '#338bef', '20–35%'],
+    [10, '#85b8f3', '10–20%'], [0, '#cce3fe', '0–10%']
+  ];
+  function colour(p) {
+    if (p.events < 3) return '#e4e4e4';
+    for (var i = 0; i < classes.length; i++) if (p.recorded >= classes[i][0]) return classes[i][1];
+  }
+  var map = L.map('map', { scrollWheelZoom: false, zoomSnap: 0.25 });
+  map.attributionControl.addAttribution('CHIRPS, EM-DAT (CRED/UCLouvain), geoBoundaries');
+  var layer = L.geoJSON(blindspots, {
+    style: function (f) { return { fillColor: colour(f.properties), fillOpacity: 1, color: '#fff', weight: 1 }; },
+    onEachFeature: function (f, l) {
+      var p = f.properties;
+      l.bindPopup('<strong>' + p.district + '</strong><br>' + p.events + ' extreme wet event' + (p.events === 1 ? '' : 's') + ', 2001–2024<br>' + p.recorded + '% recorded in EM-DAT');
+      l.on('mouseover', function () { l.setStyle({ color: '#12263f', weight: 2.5 }); l.bringToFront(); });
+      l.on('mouseout', function () { layer.resetStyle(l); });
+    }
+  }).addTo(map);
+  map.fitBounds(layer.getBounds());
+  document.getElementById('legend').innerHTML = '<strong>Recorded in EM-DAT</strong>' + classes.map(function (c) {
+    return '<span><i style="background:' + c[1] + '"></i>' + c[2] + '</span>'; }).join('') + '<span><i style="background:#e4e4e4"></i>Fewer than 3 events</span>';
+</script>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Write to me about maps, data or research in East Africa.</p>
+    <ul>
+      <li><a href="mailto:abbotantony37@gmail.com">abbotantony37@gmail.com</a></li>
+      <li><a href="https://github.com/AbbotAntony">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/abbot-antony-b8a307221">LinkedIn</a></li>
+    </ul>
+    <small>© 2026 Abbot Antony. Maps and data keep the licences named on each project page.</small>
+  </div>
+</footer>
+
+</body>
+</html>

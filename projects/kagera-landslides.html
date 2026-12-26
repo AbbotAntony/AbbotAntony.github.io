@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landslide-prone slopes and settlement in Kagera | Abbot Antony</title>
+<meta name="description" content="A magnitude 5.9 earthquake struck Kagera on 10 September 2016. This project maps the region’s steep slopes and measures how much settlement lies on and below them.">
+<meta name="author" content="Abbot Antony">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="site-nav wrap" aria-label="Main menu">
+  <a class="name" href="../index.html">Abbot Antony</a>
+  <a href="../index.html#projects">Projects</a>
+  <a href="../index.html#research">Research code</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main class="wrap">
+<header class="page-head">
+  <h1>Landslide-prone slopes and settlement in Kagera</h1>
+  <p>A magnitude 5.9 earthquake struck Kagera on 10 September 2016. This project maps the region’s steep slopes and measures how much settlement lies on and below them.</p>
+  <p class="tools">Made with Python, Google Earth Engine and QGIS</p>
+  <div class="buttons"><a class="button" href="https://github.com/AbbotAntony/kagera-landslide-and-settlement-mapping">Code and data on GitHub</a></div>
+</header>
+<figure class="figure ">
+  <a href="https://github.com/AbbotAntony/kagera-landslide-and-settlement-mapping/blob/main/EarthQuake%20Map.png"><img src="../images/kagera-map.jpg" alt="Map of Kagera with landslide-prone slopes, settlement, shaking and faults, beside before and after images of Kaagya and Bakoba"></a>
+  <figcaption>Select the map to open the full-size version. Yellow and green symbols mark 1 km squares that contain settlement on or below a prone slope, so they are larger than the settlement itself.</figcaption>
+</figure>
+<section class="text">
+  <h2>Results</h2>
+  <ul>
+    <li>Settlement grew from 105.8 km² in July 2016 to 165.2 km² in July 2026, a rise of 56%.</li>
+    <li>Landslide-prone slopes cover 387 km². About 103 ha of settlement (0.6%) lies on or below them, and 40 ha of that is new since July 2016.</li>
+    <li>In all eight councils, settlement grew faster in 2016–2019 than in 2019–2026. This includes councils about 200 km from the epicentre, so it is not evidence of rebuilding after the earthquake.</li>
+  </ul>
+</section>
+<figure class="figure narrow">
+  <img src="../images/kagera-growth.jpg" alt="Charts of settlement growth over time and by council">
+  <figcaption>Settlement growth over time and by council.</figcaption>
+</figure>
+<section class="text">
+  <h2>Method</h2>
+  <ol>
+    <li>Dated each 10 m settlement pixel by when it was first mapped as built-up, in six-month steps.</li>
+    <li>Took slopes of 25° or steeper, in patches of 1 ha or more, as landslide-prone.</li>
+    <li>Counted ground up to 500 m downhill as below a slope, where the line back up is steeper than 20°.</li>
+    <li>Added peak ground acceleration from the USGS ShakeMap.</li>
+    <li>Compared Google Earth images of Kaagya and Bakoba from 2014 and 2026, since no clear 2016 images were found.</li>
+  </ol>
+</section>
+<section class="text">
+  <h2>Limits</h2>
+  <ul>
+    <li>“Landslide-prone” here means steep. Rock, soil, rain and past landslides were not included, so this is not a landslide forecast.</li>
+    <li>The strongest shaking in Kagera was about 0.10 g, and most prone slopes are far from the epicentre.</li>
+  </ul>
+</section>
+<section class="text">
+  <h2>Data sources</h2>
+  <ul>
+    <li>Settlement: World Settlement Footprint Tracker, DLR and MindEarth, CC BY 4.0</li>
+    <li>Slope: Copernicus DEM GLO-30. © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved</li>
+    <li>Satellite background: contains modified Copernicus Sentinel data (2024–2026)</li>
+    <li>Shaking and epicentre: USGS ShakeMap Atlas, version 4</li>
+    <li>Boundaries: National Bureau of Statistics, Tanzania, 2022 census</li>
+    <li>Site images: Google Earth. Images © 2026 Airbus, CNES/Airbus, Maxar Technologies</li>
+    <li>Faults: Geology and Mineral Map of Tanzania, 1:2,000,000</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Write to me about maps, data or research in East Africa.</p>
+    <ul>
+      <li><a href="mailto:abbotantony37@gmail.com">abbotantony37@gmail.com</a></li>
+      <li><a href="https://github.com/AbbotAntony">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/abbot-antony-b8a307221">LinkedIn</a></li>
+    </ul>
+    <small>© 2026 Abbot Antony. Maps and data keep the licences named on each project page.</small>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Tanzanian news covers natural gas | Abbot Antony</title>
+<meta name="description" content="A text analysis of 1,157 energy articles that the Daily News published from July 2022 to October 2026, while a new hydropower dam was replacing gas in electricity generation. Joint work with Judith P. Ndemasi.">
+<meta name="author" content="Abbot Antony">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="site-nav wrap" aria-label="Main menu">
+  <a class="name" href="../index.html">Abbot Antony</a>
+  <a href="../index.html#projects">Projects</a>
+  <a href="../index.html#research">Research code</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main class="wrap">
+<header class="page-head">
+  <h1>How Tanzanian news covers natural gas</h1>
+  <p>A text analysis of 1,157 energy articles that the Daily News published from July 2022 to October 2026, while a new hydropower dam was replacing gas in electricity generation. Joint work with Judith P. Ndemasi.</p>
+  <p class="tools">Made with Python, topic models and hand coding</p>
+  <div class="buttons"><a class="button" href="https://github.com/AbbotAntony/tanzania-gas-news-nlp">Code and data on GitHub</a><a class="button plain" href="https://doi.org/10.5281/zenodo.23898742">Zenodo archive</a></div>
+</header>
+<figure class="figure ">
+  <img src="../images/news-mentions.jpg" alt="Line chart of the share of articles that discuss gas, only list it, or list it with other resources, by quarter">
+  <figcaption>Share of all articles in each quarter, by how they mention natural gas.</figcaption>
+</figure>
+<section class="text">
+  <h2>Results</h2>
+  <ul>
+    <li>The share of articles that mention gas rose from 52% to 62% between 2022–2024 and 2025–2026. The share of those articles that discuss gas fell from 84% to 73%.</li>
+    <li>About 81% of the rise came from articles that only list gas beside other energy sources, resources or projects.</li>
+    <li>Coverage followed the milestones of the Julius Nyerere Hydropower Project, not the fall in gas use in 2024.</li>
+    <li>Among articles that discuss gas, 64% were positive and 4% negative. The Daily News is state-owned, so this may reflect its editorial position.</li>
+    <li>Three ready-made sentiment models failed when checked against articles coded by hand.</li>
+  </ul>
+</section>
+<figure class="figure ">
+  <img src="../images/news-hydropower.jpg" alt="Charts of gas consumption, coverage of the hydropower project and coverage of natural gas, 2022 to 2026">
+  <figcaption>Gas consumption and news coverage. Numbered lines mark hydropower project (JNHPP) milestones.</figcaption>
+</figure>
+<figure class="figure ">
+  <img src="../images/news-tone.jpg" alt="Charts of tone toward natural gas, overall and by year">
+  <figcaption>Tone toward natural gas in hand-coded articles, with 95% intervals.</figcaption>
+</figure>
+<section class="text">
+  <h2>Method</h2>
+  <ol>
+    <li>Collected the articles with my own web scraper and removed duplicates.</li>
+    <li>Found the main themes with two topic models, NMF and BERTopic.</li>
+    <li>Sorted each gas mention as discussed or only listed, with a rule checked against hand coding.</li>
+    <li>Coded 150 articles by hand for tone and framing, then coded 30 of them again to test consistency.</li>
+    <li>Compared coverage with quarterly gas consumption.</li>
+  </ol>
+</section>
+<section class="text">
+  <h2>Limits</h2>
+  <ul>
+    <li>All articles come from one state-owned English-language newspaper.</li>
+    <li>One person coded the articles.</li>
+    <li>The comparison with gas use is descriptive and does not show cause.</li>
+  </ul>
+</section>
+<section class="text">
+  <h2>Data sources</h2>
+  <ul>
+    <li>Articles: Daily News, Tanzania. Article text is not republished</li>
+    <li>Gas consumption: Bank of Tanzania and TPDC</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Write to me about maps, data or research in East Africa.</p>
+    <ul>
+      <li><a href="mailto:abbotantony37@gmail.com">abbotantony37@gmail.com</a></li>
+      <li><a href="https://github.com/AbbotAntony">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/abbot-antony-b8a307221">LinkedIn</a></li>
+    </ul>
+    <small>© 2026 Abbot Antony. Maps and data keep the licences named on each project page.</small>
+  </div>
+</footer>
+
+</body>
+</html>
