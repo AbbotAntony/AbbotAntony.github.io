@@ -14,7 +14,7 @@ Source of <https://abbotantony.github.io>. Plain HTML and CSS, so there is nothi
 
 1. Export the map from QGIS as JPG, about 1,500 px wide and under 1 MB, into `images/`. Add a 900 x 675 px crop for the home page.
 2. Copy `projects/dodoma-land-cover.html`, rename it and replace the text.
-3. In `index.html`, copy one `PROJECT` block and change its image, link and text. Add `wide` to its class for a half-width project; without it, three fit in a row.
+3. In `index.html`, copy one `PROJECT` block and change its image, link and text. Projects show two in a row, in the order they appear in the file.
 
 ## Credits
 

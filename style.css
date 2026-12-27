@@ -53,20 +53,15 @@ p { margin: 0; max-width: 66ch; }
 .section > h3 { margin-top: 2.4rem; }
 .section > h3 + .facts { margin-top: .9rem; }
 
-/* Project list: one lead project, then two, then three in a row */
-.projects { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3.5rem 2rem; margin-top: 1.8rem; }
-.project { position: relative; grid-column: span 2; }
-.project.wide { grid-column: span 3; }
-.project.lead { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; }
+/* Project list: two in a row */
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem 2rem; margin-top: 1.8rem; }
+.project { position: relative; }
 .project img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; }
-.project.lead img { aspect-ratio: 1404 / 1356; }
 .project h3 { margin-top: 1rem; }
-.project.lead h3 { margin-top: 0; font-size: clamp(1.5rem, 2.6vw, 2rem); }
 .project h3 a { color: var(--ink); text-decoration: none; }
 .project h3 a::after { content: ""; position: absolute; inset: 0; }
 .project:hover h3 a { text-decoration: underline; text-decoration-color: var(--link); }
 .project p { margin-top: .6rem; }
-.project.lead p { margin-top: 1rem; }
 .project .tools { color: var(--muted); font-size: .97rem; }
 
 /* Tables of facts */
@@ -109,16 +104,12 @@ p { margin: 0; max-width: 66ch; }
 @media (max-width: 1000px) {
   .about { grid-template-columns: 260px minmax(0, 1fr); gap: 3rem; }
   .about .photo { width: 260px; }
-  .project { grid-column: span 3; }
 }
 @media (max-width: 760px) {
   .about { grid-template-columns: 1fr; gap: 1.8rem; padding-block: 1.5rem 3rem; }
   .about .photo { width: 210px; }
   .about p { font-size: 1.15rem; }
-  .projects { gap: 2.8rem; }
-  .project, .project.wide, .project.lead { grid-column: 1 / -1; }
-  .project.lead { display: block; }
-  .project.lead h3 { margin-top: 1rem; }
+  .projects { grid-template-columns: 1fr; gap: 2.8rem; }
   .facts > div { grid-template-columns: 1fr; }
   .site-nav { column-gap: 1.1rem; }
   .site-nav .name { width: 100%; }
