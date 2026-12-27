@@ -3,48 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rainfall and rangeland vegetation in Northern Tanzania | Abbot Antony</title>
-<meta name="description" content="An analysis of seasonal and annual rainfall and vegetation greenness across four regions, 2003–2023, from my MSc dissertation at Ardhi University.">
+<title>Rising rainfall without greening in Northern Tanzania | Abbot Antony</title>
+<meta name="description" content="Satellite rainfall and vegetation greenness across four regions, 2003–2023, from my MSc research at Ardhi University.">
 <meta name="author" content="Abbot Antony">
+<meta name="theme-color" content="#161b2c">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
 <nav class="site-nav wrap" aria-label="Main menu">
   <a class="name" href="../index.html">Abbot Antony</a>
+  <a href="../index.html#about">About</a>
   <a href="../index.html#projects">Projects</a>
   <a href="../index.html#resume">Resume</a>
   <a href="../index.html#skills">Skills</a>
-  <a href="../index.html#about">About</a>
   <a href="#contact">Contact</a>
 </nav>
 
 <main class="wrap">
 <header class="page-head">
-  <h1>Rainfall and rangeland vegetation in Northern Tanzania</h1>
-  <p>An analysis of seasonal and annual rainfall and vegetation greenness across four regions, 2003–2023, from my MSc dissertation at Ardhi University.</p>
-  <p class="tools">Made with Google Earth Engine and R</p>
+  <h1>Rising rainfall without greening in Northern Tanzania</h1>
+  <p>More rain should mean greener rangeland. This project uses satellite data to test that across four regions from 2003 to 2023. It began as my MSc dissertation at Ardhi University.</p>
+  <p class="tools">Made with Google Earth Engine, QGIS, Python and R</p>
   <div class="buttons"><a class="button" href="https://github.com/AbbotAntony/northern-tanzania-rainfall-ndvi">Code and data on GitHub</a><a class="button plain" href="https://doi.org/10.5281/zenodo.23898875">Zenodo archive</a></div>
 </header>
-<figure class="figure narrow">
-  <img src="../images/northern-tanzania.svg" alt="Study area: Arusha, Kilimanjaro, Manyara and Tanga regions">
-  <figcaption>The study area: Arusha, Kilimanjaro, Manyara and Tanga. Boundaries: geoBoundaries, CC BY 4.0.</figcaption>
+<figure class="figure">
+  <a href="https://github.com/AbbotAntony/northern-tanzania-rainfall-ndvi/blob/main/manuscript_figures/figures/Figure_1_study_area.png"><img src="../images/rainfall-study-area.jpg" alt="Relief map of Arusha, Kilimanjaro, Manyara and Tanga with rainfall stations, towns, peaks, lakes and national parks, beside a locator map of Tanzania"></a>
+  <figcaption>The study area. Select any map on this page to open the full-size version.</figcaption>
 </figure>
-<!-- TO DO: add one of your result maps here, for example Figure_4_7. Copy a <figure> block from another project page. -->
+<section class="text">
+  <h2>Results</h2>
+  <ul>
+    <li>Annual rainfall, averaged over the four regions, rose by about 14 mm a year (Mann–Kendall p&nbsp;=&nbsp;0.009). In the March–May long rains it rose by about 5 mm a year (p&nbsp;=&nbsp;0.03).</li>
+    <li>Vegetation greenness (NDVI) shows no significant trend over the year (p&nbsp;=&nbsp;0.83) or in either rainy season.</li>
+    <li>On 74% of the area, annual rainfall rose by more than 5% a decade while greenness did not.</li>
+    <li>Greenness still follows rain from one year to the next, most closely in the October–December short rains (r&nbsp;=&nbsp;0.91).</li>
+  </ul>
+</section>
+<figure class="figure">
+  <a href="https://github.com/AbbotAntony/northern-tanzania-rainfall-ndvi/blob/main/manuscript_figures/figures/Figure_8_trend_maps.png"><img src="../images/rainfall-trends.jpg" alt="Six maps of trends in rainfall and NDVI for the long rains, short rains and full year, on one colour scale"></a>
+  <figcaption>Trends in rainfall (top) and greenness (bottom) on the same colour scale. Rainfall gains are widespread and strongest in the southeast. Greenness changes little.</figcaption>
+</figure>
+<figure class="figure">
+  <a href="https://github.com/AbbotAntony/northern-tanzania-rainfall-ndvi/blob/main/manuscript_figures/figures/Figure_10_decoupling.png"><img src="../images/rainfall-greening.jpg" alt="Three maps that combine the rainfall trend and the NDVI trend into nine classes, with the share of area in each class"></a>
+  <figcaption>Where rainfall and greenness move together, and where they do not. Blue means wetter with little change in greenness, orange means wetter but less green, and green means wetter and greener. The grids give the share of area in each class.</figcaption>
+</figure>
 <section class="text">
   <h2>Method</h2>
   <ol>
     <li>Built seasonal and annual rainfall and vegetation composites in Google Earth Engine.</li>
     <li>Checked satellite rainfall against Tanzania Meteorological Authority station records.</li>
-    <li>Tested trends with Mann–Kendall and Sen’s slope.</li>
-    <li>Measured the link between rainfall and vegetation with regression and pixel-by-pixel correlation in R.</li>
+    <li>Tested trends with Mann–Kendall and Sen’s slope, for area averages and for each 5 km pixel.</li>
+    <li>Measured the link between rainfall and vegetation with regression and pixel-by-pixel correlation.</li>
+    <li>Made the maps in QGIS.</li>
   </ol>
+</section>
+<section class="text">
+  <h2>Limits</h2>
+  <ul>
+    <li>Twenty-one years is a short record for trends, and rainfall varies a lot from year to year.</li>
+    <li>Dots on the trend maps mark p &lt; 0.05 for single pixels. After correcting for multiple tests, only the annual rainfall trend stays significant over a sizeable area (22%).</li>
+    <li>The maps are smoothed from 5 km pixels for display. The statistics use the original pixels.</li>
+    <li>The analysis does not show why greenness has not followed rainfall.</li>
+  </ul>
 </section>
 <section class="text">
   <h2>Data sources</h2>
   <ul>
     <li>Rainfall: CHIRPS Daily (Funk et al., 2015)</li>
     <li>Vegetation: MODIS MOD13Q1 NDVI (Didan, 2021)</li>
+    <li>Elevation: SRTM. Boundaries: geoBoundaries, CC BY 4.0. Protected areas: UNEP-WCMC and IUCN, Protected Planet (WDPA)</li>
     <li>Station rainfall: Tanzania Meteorological Authority, not redistributed</li>
   </ul>
 </section>
