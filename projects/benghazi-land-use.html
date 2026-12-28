@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping urban land use in Benghazi with machine learning | Abbot Antony</title>
+<meta name="description" content="An atlas-style map of Benghazi, Libya, in 2026 with 22 land use and land cover classes. Machine learning reads the satellite images, and OpenStreetMap supplies the streets and known land uses.">
+<meta name="author" content="Abbot Antony">
+<meta name="theme-color" content="#161b2c">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="site-nav wrap" aria-label="Main menu">
+  <a class="name" href="../index.html">Abbot Antony</a>
+  <a href="../index.html#about">About</a>
+  <a href="../index.html#projects">Projects</a>
+  <a href="../index.html#resume">Resume</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main class="wrap">
+<header class="page-head">
+  <h1>Mapping urban land use in Benghazi with machine learning</h1>
+  <p>An atlas-style map of Benghazi, Libya, in 2026 with 22 land use and land cover classes. Machine learning reads the satellite images, and OpenStreetMap supplies the streets and known land uses.</p>
+  <p class="tools">Made with machine learning (random forest), Python, Google Earth Engine and QGIS</p>
+  <div class="buttons"><a class="button" href="https://github.com/AbbotAntony/benghazi-urban-land-use">Code and data on GitHub</a></div>
+</header>
+<figure class="figure">
+  <a href="https://github.com/AbbotAntony/benghazi-urban-land-use/blob/main/figures/Benghazi_LULC_2026_A3.png"><img src="../images/benghazi-map.jpg" alt="Urban land use and land cover map of Benghazi, Libya, 2026, with a legend of 22 classes"></a>
+  <figcaption>Select the map to open the full-size A3 version.</figcaption>
+</figure>
+<section class="text">
+  <h2>Results</h2>
+  <ul>
+    <li>Housing blocks cover 121 km² of the 553 km² mapped. In 95 km² of that, buildings and hard surfaces cover 50–80% of the block.</li>
+    <li>Industrial, commercial, public and military sites cover 33 km².</li>
+    <li>On test areas the models had not seen, land cover agreed with the reference data for 78% of pixels, and 97% of housing was found.</li>
+    <li>The density class was right for 81% of blocks. Always choosing the commonest class would give 66%.</li>
+  </ul>
+</section>
+<figure class="figure narrow">
+  <img src="../images/benghazi-model-check.jpg" alt="Four charts of model results: agreement by class, accuracy by class, housing and density, and building cover">
+  <figcaption>How the three machine learning models did on held-out 2 km tiles.</figcaption>
+</figure>
+<figure class="figure">
+  <img src="../images/benghazi-qgis.jpg" alt="The Benghazi project open in QGIS, with the layers panel and map canvas">
+  <figcaption>The map canvas in QGIS, where the final map was styled and laid out.</figcaption>
+</figure>
+<section class="text">
+  <h2>Method</h2>
+  <ol>
+    <li>Exported cloud-free Sentinel-2 images and Sentinel-1 radar for 2026 from Google Earth Engine.</li>
+    <li>Divided the city into blocks with streets, coastline and water from OpenStreetMap.</li>
+    <li>Trained three random forest models: one for land cover, one to find housing missing from OpenStreetMap, and one for building density.</li>
+    <li>Took the class of known sites, such as schools and industry, from OpenStreetMap, and redrew the port outline by eye.</li>
+    <li>Styled and laid out the final map in QGIS.</li>
+  </ol>
+</section>
+<section class="text">
+  <h2>Limits</h2>
+  <ul>
+    <li>The scores show agreement with WorldCover and OpenStreetMap, not accuracy on the ground. The map has not yet been checked in the field.</li>
+    <li>Wetland is the weakest class: most of its test pixels were read as bare land.</li>
+    <li>Density in the most crowded blocks is underestimated.</li>
+  </ul>
+</section>
+<section class="text">
+  <h2>Data sources</h2>
+  <ul>
+    <li>Contains modified Copernicus Sentinel-1 and Sentinel-2 data (2026)</li>
+    <li>ESA WorldCover 2021 v200, © ESA WorldCover project, CC BY 4.0</li>
+    <li>© OpenStreetMap contributors, ODbL</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Write to me about maps, data or research.</p>
+    <ul>
+      <li><a href="mailto:abbotantony37@gmail.com">abbotantony37@gmail.com</a></li>
+      <li><a href="https://github.com/AbbotAntony">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/abbot-antony-b8a307221">LinkedIn</a></li>
+    </ul>
+    <small>© 2026 Abbot Antony.</small>
+  </div>
+</footer>
+
+</body>
+</html>

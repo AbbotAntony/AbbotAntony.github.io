@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping flood susceptibility in Dar es Salaam with machine learning | Abbot Antony</title>
+<meta name="description" content="A 30 m map of the places in Dar es Salaam where the land is most prone to flooding. A machine learning model learned from places that flooded in 2026.">
+<meta name="author" content="Abbot Antony">
+<meta name="theme-color" content="#161b2c">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="site-nav wrap" aria-label="Main menu">
+  <a class="name" href="../index.html">Abbot Antony</a>
+  <a href="../index.html#about">About</a>
+  <a href="../index.html#projects">Projects</a>
+  <a href="../index.html#resume">Resume</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main class="wrap">
+<header class="page-head">
+  <h1>Mapping flood susceptibility in Dar es Salaam with machine learning</h1>
+  <p>A 30 m map of the places in Dar es Salaam where the land is most prone to flooding. A machine learning model learned from places that flooded in 2026.</p>
+  <p class="tools">Made with machine learning (random forest), Python, Google Earth Engine and QGIS</p>
+  <div class="buttons"><a class="button" href="https://github.com/AbbotAntony/dar-es-salaam-flood-susceptibility-mapping">Code and data on GitHub</a></div>
+</header>
+<figure class="figure">
+  <a href="https://github.com/AbbotAntony/dar-es-salaam-flood-susceptibility-mapping/blob/main/figures/Flood_susceptibility_map_DSM_2026.png"><img src="../images/dar-flood-map.jpg" alt="Flood susceptibility map of Dar es Salaam, 2026, in five classes, with places reported flooded in December 2026"></a>
+  <figcaption>Select the map to open the full-size A4 version.</figcaption>
+</figure>
+<section class="text">
+  <h2>Results</h2>
+  <ul>
+    <li>About 196 km², or 12% of the land, has high or very high flood susceptibility.</li>
+    <li>The wards with the largest share at high or very high are Manzese (84%), Minazi Mirefu (83%) and Kijitonyama (81%).</li>
+    <li>Somangila in Kigamboni has the most built-up land at high or very high, about 21 km².</li>
+    <li>The model scores an AUC of 0.82 on a random split and 0.72 on 5 km areas it had not seen (0.5 is guessing, 1 is perfect). The second figure is the realistic one.</li>
+  </ul>
+</section>
+<figure class="figure">
+  <img src="../images/dar-flood-model-check.jpg" alt="Three charts: ROC curves, importance of each predictor, and rank of the 22 reported places">
+  <figcaption>Model checks. With their own area held out, 20 of the 22 places reported flooded still ranked in the upper half of built-up land.</figcaption>
+</figure>
+<section class="text">
+  <h2>Method</h2>
+  <ol>
+    <li>Collected 22 places named in news reports of the December 2026 floods, and temporary water seen by Sentinel-1 and Sentinel-2 in the 2026 rains.</li>
+    <li>Prepared eight predictors, including altitude, slope, height above the nearest channel and how much rain runs off.</li>
+    <li>Trained a random forest on flooded and non-flooded cells, averaged over ten random draws.</li>
+    <li>Tested it on whole 5 km areas that it had not seen.</li>
+    <li>Cut the score into five classes and laid out the map in QGIS.</li>
+  </ol>
+</section>
+<section class="text">
+  <h2>Limits</h2>
+  <ul>
+    <li>The map shows where flooding is more likely, not how deep or when. Use it to compare areas, not to judge a single plot.</li>
+    <li>Most satellite flood points are in rural Kigamboni, because satellites miss short floods between buildings.</li>
+    <li>Storm drains are not included, because no public map of them was found.</li>
+  </ul>
+</section>
+<section class="text">
+  <h2>Data sources</h2>
+  <ul>
+    <li>Elevation: FABDEM (University of Bristol and Fathom), CC BY-NC-SA 4.0</li>
+    <li>Flood water: contains modified Copernicus Sentinel-1 and Sentinel-2 data (2026)</li>
+    <li>Land cover: Dynamic World, CC BY 4.0. Soil: iSDAsoil, CC BY 4.0. Permanent water: JRC Global Surface Water</li>
+    <li>Boundaries: National Bureau of Statistics, Tanzania, 2022 census</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Write to me about maps, data or research.</p>
+    <ul>
+      <li><a href="mailto:abbotantony37@gmail.com">abbotantony37@gmail.com</a></li>
+      <li><a href="https://github.com/AbbotAntony">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/abbot-antony-b8a307221">LinkedIn</a></li>
+    </ul>
+    <small>© 2026 Abbot Antony.</small>
+  </div>
+</footer>
+
+</body>
+</html>
